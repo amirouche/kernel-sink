@@ -54,7 +54,7 @@
 
     (define aux
       (lambda (p k operands . predicates)
-        (cond ((<= k 0)  ())
+        (cond ((<= k 0)  '())
               (((car predicates) (kernel-car operands))
                  (apply aux p
                             (- k 1)
@@ -114,7 +114,7 @@
     (lambda (operand-tree env context)
       (let ((completed  #f))
         (dynamic-wind
-          (lambda () ())
+          (lambda () '())
           (lambda () (let ((result  (naive operand-tree)))
                        (set! completed #t)
                        result))
@@ -281,7 +281,7 @@
   (lambda (proc arg-list message context)
     (let ((completed  #f))
       (dynamic-wind
-        (lambda () ())
+        (lambda () '())
         (lambda () (let ((result  (apply proc arg-list)))
                      (set! completed #t)
                      result))

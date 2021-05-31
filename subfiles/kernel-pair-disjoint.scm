@@ -160,7 +160,7 @@
 
     ; get-revisits
     (lambda (tree)
-      (aux () () tree))))
+      (aux '() '() tree))))
 
 (define get-kernel-revisits
   (make-get-revisits kernel-pair? kernel-car kernel-cdr))
@@ -219,7 +219,7 @@
                     (let ((content  (cddr record)))
                       (if (pair? content)
                           (begin
-                            (set-cdr! (cdr record) ())
+                            (set-cdr! (cdr record) '())
                             (set-car! content (aux (in-car tree)))
                             (set-cdr! content (aux (in-cdr tree)))))
                       (cadr record))
@@ -236,7 +236,7 @@
     mutable? kernel-car kernel-cdr
     (let ((name  (list #f)))
       (lambda (key)
-        (let ((content  (cons () ())))
+        (let ((content  (cons '() '())))
           (let ((immutable  (lambda (message)
                               (case message
                                 ((type) 'immutable)
@@ -262,7 +262,7 @@
   (make-es-copier
     kernel-pair? kernel-car kernel-cdr
     (lambda (key)
-      (let* ((kernel-pair  (kernel-cons () ()))
+      (let* ((kernel-pair  (kernel-cons '() '()))
              (content      (kernel-pair 'content)))
         (cons key (cons kernel-pair content))))
     kernel-cons
@@ -277,7 +277,7 @@
   (make-es-copier
     pair? car cdr
     (lambda (key)
-      (let* ((kernel-pair  (kernel-cons () ()))
+      (let* ((kernel-pair  (kernel-cons '() '()))
              (content      (kernel-pair 'content)))
         (cons key (cons kernel-pair content))))
     kernel-cons
@@ -339,7 +339,7 @@
                   (or (aux ancestors (kernel-car tree))
                       (aux ancestors (kernel-cdr tree))))))))
 
-    (aux () tree)))
+    (aux '() tree)))
 
 ;
 ; Given a tree of the interpreted language, output a representation of it to

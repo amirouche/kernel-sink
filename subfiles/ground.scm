@@ -119,7 +119,7 @@
 ;             (result  (assoc key (kernel-list->list alist))))
 ;        (if (pair? result)
 ;            result
-;            ())))
+;            '())))
 ;    "assoc"
 ;    2 2 any? kernel-list?)
 ;;;;;;;;;;;;
@@ -132,7 +132,7 @@
 ;             (result  (assq key (kernel-list->list alist))))
 ;        (if (pair? result)
 ;            result
-;            ())))
+;            '())))
 ;    "assq"
 ;    2 2 any? kernel-list?)
 
@@ -157,7 +157,7 @@
                                    (aux (eval object env context)))))))
               (aux inert)))
           context
-          (list (cons ()
+          (list (cons '()
                       (lambda (v)
                         (error-pass
                           (make-error-descriptor
@@ -165,7 +165,7 @@
                                   filename "\"")
                             (list "  Value sent: " (list v)))
                           context))))
-          (list (cons ()
+          (list (cons '()
                       (lambda (v)
                         (close-kernel-input-port kip context)
                         v))))))

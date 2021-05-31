@@ -43,14 +43,14 @@
 ; that the interpreter as a whole has yet to achieve.
 ;
 
-(define set-version       ())
-(define get-version       ())
+(define set-version       '())
+(define get-version       '())
 
-(define set-revision-date ())
-(define get-revision-date ())
+(define set-revision-date '())
+(define get-revision-date '())
 
 (let ((first-flag     #t)   ; cleared by first call to set-version
-      (known-versions ())   ; list of records of the form (version count)
+      (known-versions '())   ; list of records of the form (version count)
       (known-year     2007)
       (known-month    8)
       (known-day      4))

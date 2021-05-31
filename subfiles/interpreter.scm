@@ -39,7 +39,7 @@
                              context)))
       (newline)
       (if (eof-object? exp)
-          (terminal-pass () context))
+          (terminal-pass '() context))
       (kernel-write (eval exp env context)
                     (get-kernel-current-output-port context)
                     context)

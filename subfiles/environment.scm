@@ -145,7 +145,7 @@
               (else  #f))))
 
     (and (not (cyclic-tree? tree))
-         (list? (aux tree ())))))
+         (list? (aux tree '())))))
 
 ;
 ; Locally binds a parameter-tree to an object.
@@ -157,7 +157,7 @@
 (define match!
   (lambda (env ptree object)
 
-    (define emsg ()) ; repository for error-descriptor content
+    (define emsg '()) ; repository for error-descriptor content
 
     ; returns arguments for add-bindings-to-frame!
     (define aux
@@ -175,14 +175,14 @@
                                    args
                                    (set! emsg
                                          (append emsg
-                                            (list (list "  mismatch:  ()  "
+                                            (list (list "  mismatch:  '()  "
                                                         (list object)))))))
               (else args)))) ; must be ignore
 
     (if (not (valid-ptree? ptree))
         (make-error-descriptor "Invalid parameter tree"
                                (list "Parameter tree: " (list ptree)))
-        (let ((args  (aux ptree object ())))
+        (let ((args  (aux ptree object '())))
           (if (pair? emsg)
               (apply make-error-descriptor
                      "Definiend/object mismatch"
@@ -194,12 +194,12 @@
                 (apply add-bindings-to-frame!
                        (car (get-environment-frames env))
                        args)
-                ()))))))
+                '()))))))
 
 ;
 ; Constructs an empty frame.
 ;
-(define make-empty-frame (lambda () (list ())))
+(define make-empty-frame (lambda () (list '())))
 
 ;
 ; Performs a series of bind operations in given frame, mutating existing

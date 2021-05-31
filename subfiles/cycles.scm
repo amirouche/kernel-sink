@@ -179,7 +179,7 @@
                                        (mapper (- n-pairs 1)
                                                proc
                                                (kernel-cdr ls)))
-                            ()))))
+                            '()))))
       mapper)))
 
 (define bounded-simple-map       (make-bounded-simple-map kernel-cons))
@@ -228,7 +228,7 @@
            (a  (caddr metrics))
            (c  (cadddr metrics)))
       (if (<= p 0)
-          ()
+          '()
           (let ((ls  (bounded-simple-map p proc ls)))
             (kernel-encycle! ls a c)
             ls)))))
@@ -278,7 +278,7 @@
     (define aux
       (lambda (k lss p a c)
         (if (<= k 0)
-            ()
+            '()
             (let ((x  (bounded-simple-map p kernel-car lss))
                   (y  (bounded-simple-map p kernel-cdr lss)))
               (kernel-encycle! x a c)
@@ -348,7 +348,7 @@
 (define kernel-equal?
   (lambda (x y)
 
-    (define table ())
+    (define table '())
 
     (define get-row
       (lambda (x)
@@ -467,7 +467,7 @@
     ;            (a   (kernel-cadr operand-tree))
     ;            (c   (kernel-caddr operand-tree))
     ;            (p   (car (get-list-metrics ls))))
-    ;       (cond ((< c 1)  ())
+    ;       (cond ((< c 1)  '())
     ;             ((< p (+ a c))
     ;                (error-pass (make-error-descriptor
     ;                              (list "List isn't long enough"
@@ -540,14 +540,14 @@
     ;     (define bounded-append
     ;       (lambda (k lss)
     ;         (if (<= k 0)
-    ;             ()
+    ;             '()
     ;             (binary-append (kernel-car lss)
     ;                            (bounded-append (- k 1) (kernel-cdr lss))))))
     ;
     ;     (define finite-append
     ;       (lambda (lss)
     ;         (if (null? lss)
-    ;             ()
+    ;             '()
     ;             (let ((ls   (kernel-car lss))
     ;                   (lss  (kernel-cdr lss)))
     ;               (if (null? lss)

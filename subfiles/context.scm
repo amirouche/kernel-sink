@@ -51,7 +51,7 @@
 ;
 ;   'alist is a list of keyed-bindings, constructed by tools in file
 ; "subfiles/keyed.scm".
-; 
+;
 ;   'mark is a pair, unique to this context, whose car is a boolean.  Its
 ; car is #f except during ancestry-determination algorithms.  A context
 ; whose mark's car is #t is said to be "marked".  Marking contexts allows
@@ -97,19 +97,19 @@
 ;
 ;   The top-level context's alist is provided by
 ; make-top-level-dynamic-alist.
-;    
+;
 (define make-top-level-context
   (lambda (error-handler)
     (call-with-current-continuation
       (lambda (c)
-        (letrec ((receiver
+        (letrec* ((receiver
                    (lambda ignore (c normal-context)))
                  (alist
                    (make-top-level-dynamic-alist))
                  (terminal-context
                    (let ((delegate  (make-context
-                                      (lambda ignore (c ()))
-                                      () () () () () alist)))
+                                      (lambda ignore (c '()))
+                                      '() '() '() '() '() alist)))
                      (lambda (message)
                        (case message
                          ((error-context)     error-context)
@@ -119,7 +119,7 @@
                    (let ((delegate  (make-context
                                       (lambda (ed)
                                         (receiver (error-handler ed)))
-                                      () () () () () alist)))
+                                      '() '() '() '() '() alist)))
                      (lambda (message)
                        (case message
                          ((parent)            terminal-context)
@@ -129,7 +129,7 @@
                  (normal-context
                    (let ((delegate  (make-context
                                       receiver
-                                      () () () () () alist)))
+                                      '() '() '() '() '() alist)))
                      (lambda (message)
                        (case message
                          ((parent)            terminal-context)
@@ -173,7 +173,7 @@
         (let ((error-context     (parent 'error-context))
               (terminal-context  (parent 'terminal-context))
               (alist             (make-alist (parent 'alist) key value)))
-          (proc (make-context receiver parent () ()
+          (proc (make-context receiver parent '() '()
                               error-context terminal-context alist)))))))
 
 ;
@@ -313,7 +313,7 @@
 
     (lambda (value source destination)
       (set-marks! source #t)
-      (let ((selected  (select-entry-interceptors destination ())))
+      (let ((selected  (select-entry-interceptors destination '())))
         (set-marks! source #f)
         (set-marks! destination #t)
         (let ((selected  (select-exit-interceptors source selected)))
@@ -356,8 +356,8 @@
               (eval (kernel-list (kernel-car operand-tree) context)
                     env context))
             context
-            ()
-            ()))
+            '()
+            '()))
         1 1 combiner?)
 
       'extend-continuation
@@ -376,7 +376,7 @@
                             (let ((error-context    (parent 'error-context))
                                   (terminal-context (parent 'terminal-context))
                                   (alist            (parent 'alist)))
-                              (c (make-context receiver parent () ()
+                              (c (make-context receiver parent '() '()
                                    error-context terminal-context alist)))))))
                   ((parent 'receiver)
                    (eval (kernel-cons (unwrap appv) operand-tree)
@@ -386,7 +386,7 @@
       'guard-continuation
       (action->checked-applicative
         (lambda (operand-tree env context)
-          (let* ((divert  ())
+          (let* ((divert  '())
                  (convert-clause
                    (lambda (clause)
                      (let ((selector     (kernel-car clause))
@@ -414,11 +414,11 @@
                                  (set! divert outer-context)
                                  (c inner-context))
                                outer-context
-                               ()
+                               '()
                                exit-guards))
                            parent
                            entry-guards
-                           ())))
+                           '())))
                    ((parent 'receiver)
                     operand-tree))))))
         3 3 guards-list? context? guards-list?)

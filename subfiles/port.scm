@@ -150,16 +150,16 @@
 ; for the Kernel current-input-port and current-output-port.
 ;
 
-(define get-kernel-current-input-port  ())
-(define get-kernel-current-output-port ())
+(define get-kernel-current-input-port  '())
+(define get-kernel-current-output-port '())
 
-(define call-with-input-context  ())
-(define call-with-output-context ())
+(define call-with-input-context  '())
+(define call-with-output-context '())
 
-(define make-top-level-ports-alist ())
+(define make-top-level-ports-alist '())
 
-(let ((make-top-level-input-port-alist  ())
-      (make-top-level-output-port-alist  ()))
+(let ((make-top-level-input-port-alist  '())
+      (make-top-level-output-port-alist  '()))
 
   (let ((kip-key  (get-fresh-key)))
 
@@ -176,7 +176,7 @@
         (let ((kip  (make-kernel-input-port (current-input-port))))
           (suggest-object-name kip "standard-input-port")
           (make-alist
-            ()
+            '()
             kip-key
             kip)))))
 
@@ -195,7 +195,7 @@
         (let ((kop  (make-kernel-output-port (current-output-port))))
           (suggest-object-name kop "standard-output-port")
           (make-alist
-            ()
+            '()
             kop-key
             kop)))))
 
@@ -354,7 +354,7 @@
                  (kip       (open-kernel-input-file name context))
                  (result    (call-with-input-context
                               (lambda (context)
-                                (combine combiner () env context))
+                                (combine combiner '() env context))
                               context
                               kip)))
             (close-kernel-input-port kip context)
@@ -369,7 +369,7 @@
                  (kop       (open-kernel-output-file name context))
                  (result    (call-with-output-context
                               (lambda (context)
-                                (combine combiner () env context))
+                                (combine combiner '() env context))
                               context
                               kop)))
             (close-kernel-output-port kop context)
