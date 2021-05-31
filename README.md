@@ -1,3 +1,4 @@
+# sink-kernel
 
 These source files collectively form a Scheme program that interprets a
 language that is almost, but not quite, Kernel.  The program is called
@@ -46,7 +47,7 @@ Platform
 
 Files in the home directory
 
-  readme
+  README.md
 
     This file.
 
