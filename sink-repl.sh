@@ -1,2 +1,2 @@
 #!/bin/sh
-scheme --script sink-repl.scm
+rlwrap scheme --script sink-repl.scm
