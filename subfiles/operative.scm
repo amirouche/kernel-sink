@@ -19,7 +19,18 @@
         (case message
           ((type)   'operative)
           ((name)   name)
-          ((action) action))))))
+          ((action) action)
+          ((meta)   #f))))))
+
+(define action->meta-operative
+  (lambda (meta action)
+    (let ((name  (list #t)))
+      (lambda (message)
+        (case message
+          ((type)   'operative)
+          ((name)   name)
+          ((action) action)
+          ((meta)   meta))))))
 
 (define operative? (make-object-type-predicate 'operative))
 
@@ -289,6 +300,13 @@
                        (error-pass (make-error-descriptor message)
                                    context)))))))
 
+
+(define make-meta
+  (lambda (static parameters dynamic body)
+    (kernel-list (kernel-cons 'static static)
+                 (kernel-cons 'parameters parameters)
+                 (kernel-cons 'dynamic dynamic)
+                 (kernel-cons 'body body))))
 ;
 ; Creates bindings for this type in a given environment.
 ;
@@ -302,6 +320,13 @@
 
       'operative?  (unary-predicate->applicative operative?)
 
+      'meta (action->applicative
+             (lambda (args env context)
+               (let ((combiner (kernel-car args)))
+                 (if (operative? combiner)
+                     (combiner 'meta)
+                     (kernel-cons 'applicative (unwrap combiner))))))
+
       '$vau
       (action->checked-operative
         (lambda (operand-tree static-env context)
@@ -311,7 +336,8 @@
                 (body            (copy-es-immutable
                                    (kernel-cddr operand-tree))))
             (letrec ((this
-              (action->operative
+                      (action->meta-operative
+                       (make-meta static-env parameter-tree env-parameter body)
                 (lambda (operand-tree dynamic-env context)
                   (let ((local-env  (make-environment static-env)))
                     (suggest-object-name local-env this)
