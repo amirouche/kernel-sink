@@ -30,9 +30,9 @@
 
 (load "subfiles/all.scm")
 
-(display "    Start by calling interpreter with no arguments, thus:")(newline)
-(newline)
-(display "        (interpreter)")                                    (newline)
-(newline)
+;; (display "    Start by calling interpreter with no arguments, thus:")(newline)
+;; (newline)
+;; (display "        (interpreter)")                                    (newline)
+;; (newline)
 
 'SINK-constructed
